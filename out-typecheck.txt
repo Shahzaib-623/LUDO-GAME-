@@ -1,0 +1,16 @@
+﻿
+> ludo-monorepo@0.1.0 typecheck
+> npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w client
+
+
+> @ludo/shared@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @ludo/server@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @ludo/client@0.1.0 typecheck
+> tsc --noEmit
+
