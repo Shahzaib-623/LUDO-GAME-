@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --bg: #0d1030;
+  --card: #1b2250;
+  --card2: #141a40;
+  --line: #323d78;
+  --text: #f5f6ff;
+  --mute: #a4aedc;
+  --red: #ff4d6d;
+  --green: #1fcf8f;
+  --yellow: #ffc233;
+  --blue: #2fa8ff;
+  --accent: #8a63ff;
+  --r: 18px;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.4;
+  color: var(--text);
+  background:
+    radial-gradient(800px 480px at 0 -10%, #3a2a9a55, transparent),
+    radial-gradient(700px 480px at 100% 0, #0e7a9a40, transparent), var(--bg);
+}
+
+:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* In the components layer so Tailwind utility classes can still override these. */
+@layer components {
+  .arena-card {
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+
+  .arena-btn {
+    min-height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #252f66;
+    color: var(--text);
+    font-weight: 600;
+    transition:
+      transform 0.12s ease,
+      filter 0.12s ease;
+  }
+  .arena-btn:hover:not(:disabled) {
+    filter: brightness(1.16);
+  }
+  .arena-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .arena-btn-primary {
+    min-height: 48px;
+    border-radius: 14px;
+    border: 0;
+    color: #ffffff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #8a63ff, #3f8cff);
+    box-shadow: 0 8px 24px #5b4cff55;
+    transition:
+      transform 0.12s ease,
+      filter 0.12s ease;
+  }
+  .arena-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+  .arena-btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .arena-opt {
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--card2);
+    color: var(--text);
+    font-weight: 500;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .arena-opt[aria-pressed='true'] {
+    border-color: var(--yellow);
+    background: #2f2a4f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
